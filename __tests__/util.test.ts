@@ -17,8 +17,8 @@ const tempPath = path.join(__dirname, 'TEMP')
 process.env['RUNNER_TEMP'] = tempPath
 process.env['RUNNER_TOOL_CACHE'] = cachePath
 declare global {
-  var TEST_DOWNLOAD_TOOL_RETRY_MIN_SECONDS: number | undefined // eslint-disable-line no-var
-  var TEST_DOWNLOAD_TOOL_RETRY_MAX_SECONDS: number | undefined // eslint-disable-line no-var
+  var TEST_DOWNLOAD_TOOL_RETRY_MIN_SECONDS: number | undefined
+  var TEST_DOWNLOAD_TOOL_RETRY_MAX_SECONDS: number | undefined
 }
 
 describe('pmd-github-action-util', function () {
