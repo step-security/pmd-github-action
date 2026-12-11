@@ -1,0 +1,24 @@
+# glob 10.5.0 / minimatch 9.0.9 are pulled in by @actions/artifact, which is only
+# used to upload the fixed-name SARIF report. The glob patterns are not
+# user-controlled, no AbortSignal is used, and the working directory is set by
+# the runner.
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+reason = "glob AbortSignal bypass: the action never aborts glob walks, patterns are fixed by the action"
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+reason = "glob ignore-pattern bypass with braces in cwd: no ignore option is used, only fixed patterns from @actions/artifact"
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "minimatch.escape() mismatch: the action does not call minimatch.escape() on untrusted input"
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+reason = "minimatch DoS via attacker-controlled pattern: patterns used by @actions/artifact are fixed, not attacker-controlled"
+
+# Dev-only dependencies (jest, fetch-mock-jest) - not part of the shipped bundle.
+[[IgnoredVulns]]
+id = "GHSA-9wv6-86v2-598j"
+reason = "path-to-regexp 2.4.0 is only used by fetch-mock-jest in unit tests (dev dependency), with no user-supplied routes"
